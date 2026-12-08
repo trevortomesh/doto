@@ -123,6 +123,60 @@ complete, or drop a task, edit the file accordingly and confirm
 what changed.
 ```
 
+## Paper is an interface too
+
+The format is plain enough to write by hand. A bullet-journal page
+can hold literal `.doto` blocks — an `!task` line, then the field
+lines indented beneath it, one fact per line, in the same syntax
+as the file:
+
+```text
+!task p-20261208-014
+  title: Water the plants
+  status: next
+  context: home
+  log: 2026-12-08 created
+```
+
+Paper is for capture and for thinking — a page on the desk
+collects tasks all day with no app in the way. The file stays the
+source of truth, so the page has to come back. Photograph it and
+hand the photo to your agent with the block below.
+
+### Read a page back in
+
+```text
+I am giving you a photo of a handwritten page of .doto tasks.
+Bring the page into my task store — the single .doto file
+described in SPEC.md, which you should read first if you have
+not. The rules:
+
+- Transcribe each block exactly as written: the "!task <id>"
+  header and every field line, in order. Field lines may be
+  indented on paper; write them unindented in the file.
+- Only write fields that are actually on the page. Never invent
+  a due date, a status, or a context that is not written. If
+  handwriting is illegible or a value is ambiguous, flag it for
+  me instead of guessing.
+- If a block has no id, assign a fresh one in the store's id
+  scheme — p-YYYYMMDD-<suffix>, using today's date and a suffix
+  that is not already taken — and note that you did.
+- Match blocks to the store by id. An id that is already in the
+  store means the page is an update: apply the changed fields
+  and append any new log lines. Never create a duplicate task
+  for an id that already exists. A block with a new id is a new
+  task; append it to the file.
+- A crossed-out title, or a written "status: done" or
+  "status: dropped" on paper, means exactly that in the file.
+- Preserve unknown fields verbatim, as always.
+- Append a log line to every task you touch recording the round
+  trip, e.g. "log: 2026-12-08 transcribed from paper" — use
+  today's date.
+- When you are done, show me a short summary of what was added
+  and what was changed, so I can catch transcription errors.
+  Paper is lossy; I am the check.
+```
+
 ## Quick start
 
 There is nothing to install. A `.doto` store is one text file.
