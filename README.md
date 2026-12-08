@@ -20,6 +20,25 @@ context: errands
 log: 2026-11-25 created
 ```
 
+## Philosophy
+
+1. **Local-first, human-readable, agent-forward** — a plain-text file on
+   your own machine, readable by you and workable by your agent.
+2. **No vendor lock-in** — your tasks are a file you own; leaving is just
+   copying the file.
+3. **Humans come first; agents are first-class citizens** — designed for
+   a person to read and edit by hand, and for an agent to operate as a
+   full peer.
+4. **Extensible and customizable** — unknown fields are preserved, never
+   mangled; new fields are free.
+5. **Printable** — if you can't print your list, you don't really own it.
+6. **One file, one source of truth** — no database, no account, no sync
+   service; copy the file and you've moved everything.
+7. **Built to outlive its software** — plain text, diffable in git,
+   greppable, readable in any editor decades from now.
+8. **History is part of the data** — the append-only log travels with
+   every task; nothing is silently overwritten.
+
 ## Why .doto?
 
 todo.txt got the philosophy right — plain text forever — but real use
