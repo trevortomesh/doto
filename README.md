@@ -39,6 +39,71 @@ tags.
 - **Append-only log** — every task carries its own history
 - **Extensible** — unknown fields are preserved, never mangled
 
+## No GUI — by design
+
+Doto has no graphical interface, and that is not a missing feature.
+The format is the product. There is no app to download because the
+file is meant to be handed to your AI agent, and then one of two
+things happens:
+
+**1. Your agent *is* the interface.** You talk in plain language —
+"what's due today?", "mark the dentist booked", "push that to next
+week" — and the agent reads and writes the `.doto` file directly.
+No app to open, no UI to learn, no sync to wait for. The conversation
+is the interface; the file is the memory.
+
+**2. Your agent builds you one.** If you want screens, tell your
+agent to build the interface you want on top of the file — a web
+dashboard, a desktop widget, a phone shortcut, whatever fits how you
+work. The web app in the screenshots below was built exactly this
+way. The file stays the single source of truth; the UI is a view,
+disposable and rebuildable whenever your needs change.
+
+Either way, you never depend on someone else's app surviving. The
+store is a text file, and text files outlive apps.
+
+### Hand it to your agent
+
+Give your agent the file and the block below. It works with any
+capable agent — Claude, ChatGPT, a local model — because the format
+is plain text and the rules fit on one screen:
+
+```text
+You are the interface for my task store. The store is a single
+plain-text file in the .doto format. Read SPEC.md in this
+repository first; it is the full contract. The essentials:
+
+- One file is the whole store. Tasks are blocks separated by
+  exactly one blank line. A block starts with a header line
+  "!task <id>", followed by one "key: value" line per fact.
+  One truth per line; values never span lines.
+- Ids are stable. Never renumber, rename, or reuse an id. A new
+  task gets a new id in the form p-YYYYMMDD-<suffix>, using
+  today's date and a suffix that is not already taken.
+- Every task has a "title:" and a "status:". The only statuses
+  are: inbox, next, scheduled, waiting, someday, done, dropped.
+  The first five are open; done and dropped are closed.
+- "blocked:" is a field, not a status. A task can be "next" and
+  blocked at the same time; put what it is waiting on in the
+  "blocked:" value.
+- Preserve fields you do not understand, verbatim. Unknown keys
+  are part of the format's extensibility, not errors.
+- On every change to a task, append a new dated "log:" line
+  (e.g. "log: 2026-12-08 rescheduled to next week"). Never edit
+  or delete existing log lines.
+- Never delete a task. To close one, set its status to "done"
+  or "dropped" and log why.
+- Optional fields include due:, start:, context:, project:,
+  clip: (a shared label that bundles related tasks), tags:, and
+  the email stamps email:, sender:, subject:, received:. Use
+  them as the spec describes.
+
+When I ask what is due, what is next, or what is blocked, read
+the file and answer from it. When I ask you to add, reschedule,
+complete, or drop a task, edit the file accordingly and confirm
+what changed.
+```
+
 ## Quick start
 
 There is nothing to install. A `.doto` store is one text file.
@@ -82,7 +147,8 @@ in action.
 
 ## Screenshots
 
-The reference web app, running against a small demo store:
+An agent-built web app over the file, running against a small demo
+store:
 
 ![The Today view — what's due now, grouped by area, with a blocked task flagged in the list](assets/screenshot-today.jpg)
 
@@ -103,14 +169,16 @@ message are stamps on the task, not a separate record somewhere else.*
 ## The format in production
 
 `.doto` is not a proposal. It is in daily use as the single source of
-truth for a store of 500+ tasks, read and written by:
+truth for a store of 500+ tasks. There is no official app; the
+interfaces below were built by agents on top of the file, and the
+agent itself does much of the day-to-day work:
 
+- **the agent as interface** — capture, scheduling, and triage done
+  conversationally, by editing the file directly,
 - a **web app** (pictured above) for day-to-day triage,
 - **native apps** on desktop and phone,
 - a **reminder sync** that mirrors due tasks into a system reminder
-  list and completions back into the file, and
-- **assistant-driven workflows** that capture, schedule, and complete
-  tasks by editing the file directly.
+  list and completions back into the file.
 
 None of those tools is required. Each one is a guest of the file: if
 every app disappeared tomorrow, the store would still open in a text
