@@ -1,4 +1,4 @@
-# The .doto Format — Specification v0.2
+# The .doto Format — Specification v0.3
 
 A `.doto` file is a plain-text task store: a sequence of task blocks,
 separated by blank lines, that a human can read and edit in any text
@@ -50,6 +50,41 @@ due: 2026-11-28
 context: errands
 log: 2026-11-25 created
 ```
+
+## 2a. Comments
+
+Any line whose first character is `#` is a **comment**. Comments are
+never task data: they are not fields, they carry no status, and no
+reader may act on them. They exist so a human can annotate the file —
+section breaks, reminders to self, explanations — while hand-editing,
+without the format mistaking the notes for tasks.
+
+```
+# ============ HOUSE ============
+
+!task p-20261125-007
+title: Fix the kitchen tap
+status: next
+# Ali wants this done before her family visits
+due: 2026-12-20
+```
+
+Two placements are defined:
+
+- **Standalone comments** appear outside any task block, as their own
+  block (separated from neighbouring blocks by blank lines). A
+  standalone comment block whose text names a topic is a **section
+  break** by convention; supporting apps may render it as a section
+  divider in list views. A comment line written directly above a
+  `!task` header with no blank line between belongs to that task's
+  block as a leading comment (see below), not to a section.
+- **In-block comments** appear inside a task block, before, between,
+  or after its field lines. They annotate that task. Supporting apps
+  may show them as muted notes in the task's detail view.
+
+Comment text is free-form: everything after the `#` is opaque to the
+format. A `#` appearing anywhere other than the first character of a
+line has no special meaning.
 
 ## 3. Task identifiers
 
@@ -157,6 +192,9 @@ A conforming **reader** must:
 
 - Split the file into blocks on blank lines and ignore blocks whose
   first line does not start with `!task `.
+- Skip comment lines (first character `#`) wherever they appear.
+  Leading comment lines in a block do not stop the block from being a
+  task block: the header is the first non-comment line.
 - Read the first occurrence of each key in a block (except `log:`,
   which accumulates).
 - Treat ids as opaque.
@@ -165,6 +203,11 @@ A conforming **reader** must:
 A conforming **writer** must:
 
 - Preserve unknown fields and unknown blocks verbatim.
+- Preserve comment lines verbatim, in place: standalone comment
+  blocks stay where they are in the file, and comment lines inside a
+  task block are preserved in their relative order when the block is
+  rewritten. A writer must never move a comment into a different
+  block, reword it, or treat it as a field.
 - Keep values single-line and whitespace-collapsed.
 - Never emit a bare `|` inside a field segment.
 - Append to `log:` rather than editing existing entries.
@@ -182,7 +225,13 @@ extensions .doto simply makes explicit.
 
 ## 12. Version history
 
-- **v0.2** — Current. Adds `clip:` paperclips, independent email
+- **v0.3** — Current. Adds comments (§2a): any line whose first
+  character is `#` is a comment — standalone comment blocks serve as
+  section breaks, comment lines inside a task block annotate the
+  task. Readers skip them; writers preserve them verbatim, in place
+  and in relative order. Purely additive: a `#` line never matches
+  the field grammar, so v0.2 readers already skip comments safely.
+- **v0.2** — Adds `clip:` paperclips, independent email
   stamps, `meta:` annotations, and the follow-up `ref:` conventions.
 - **v0.1** — Initial format: blocks, core fields, status vocabulary.
 
