@@ -107,6 +107,12 @@ repository first; it is the full contract. The essentials:
   "blocked:" value.
 - Preserve fields you do not understand, verbatim. Unknown keys
   are part of the format's extensibility, not errors.
+- Lines whose first character is "#" are comments. They are
+  never tasks or fields — they are the human's notes: section
+  breaks between tasks ("# ============ HOUSE ============")
+  and annotations inside a task block. Write "#" lines when a
+  section or a note helps, and preserve existing comments
+  verbatim, in place, whenever you rewrite the file.
 - On every change to a task, append a new dated "log:" line
   (e.g. "log: 2026-12-08 rescheduled to next week"). Never edit
   or delete existing log lines.
