@@ -30,6 +30,7 @@
 **Contents** — [Philosophy](#philosophy) · [Why .doto?](#why-doto) ·
 [No GUI — by design](#no-gui--by-design) ·
 [Paper is an interface too](#paper-is-an-interface-too) ·
+[Interfaces](#interfaces) ·
 [Quick start](#quick-start) · [Screenshots](#screenshots) ·
 [The format in production](#the-format-in-production) ·
 [Reference](#reference) · [Status](#status) · [License](#license)
@@ -214,6 +215,29 @@ not. The rules:
   Paper is lossy; I am the check.
 ```
 
+## Interfaces
+
+The format ships no interface — but it is compatible with any
+interface an agent can provide: graphical, textual, or voice.
+Working prompts and setup guides for each kind live in
+**[interfaces/](interfaces/)**:
+
+- **Graphical — a Muse Space:** a private Today / Next panel in
+  the Muse app, operated by your agent against the real file —
+  [setup guide](interfaces/muse-space/SETUP.md) ·
+  [the prompt](interfaces/muse-space/PROMPT.md)
+- **Voice:** your agent presents work one item at a time and
+  takes rulings in conversation —
+  [the prompt](interfaces/voice/PROMPT.md)
+- **Command line:** a terminal agent working the file directly —
+  [the prompt](interfaces/cli/PROMPT.md)
+
+How the one file reaches all your devices — one home machine,
+one private network, no sync service — is its own short doc:
+**[docs/syncing.md](docs/syncing.md)**. And one person's complete
+setup, topology and all, is documented as a worked example in
+**[examples/trevors-setup/](examples/trevors-setup/)**.
+
 ## Quick start
 
 There is nothing to install. A `.doto` store is one text file.
@@ -285,6 +309,8 @@ agent itself does much of the day-to-day work:
 
 - **the agent as interface** — capture, scheduling, and triage done
   conversationally, by editing the file directly,
+- a **private panel in the Muse app** (a Space) — Today / Next
+  views the agent keeps synced from the file,
 - a **web app** (pictured above) for day-to-day triage,
 - **native apps** on desktop and phone,
 - a **reminder sync** that mirrors due tasks into a system reminder
