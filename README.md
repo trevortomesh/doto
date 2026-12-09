@@ -10,9 +10,40 @@
   diffable in git, and structured enough to run a real life on.
 </p>
 
+<p align="center">
+  <a href="SPEC.md"><img src="https://img.shields.io/badge/spec-v0.3-101d49?style=flat-square" alt="Spec v0.3"></a>
+  <img src="https://img.shields.io/badge/format-plain_text-101d49?style=flat-square" alt="Plain-text format">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-101d49?style=flat-square" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/in_production-500%2B_tasks-101d49?style=flat-square" alt="In production: 500+ tasks">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-hero.jpg" width="880" alt="An agent-built web app over a .doto file — the Today view, with the file's section comments rendered as dividers and a blocked task flagged in the list">
+</p>
+
+<p align="center">
+  <em>An agent-built web app over a demo .doto file. The “SPRING WORKSHOP”
+  and “AROUND THE HOUSE” dividers are <code>#</code> comment lines in the
+  file — in .doto, sections are just comments.</em>
+</p>
+
+**Contents** — [Philosophy](#philosophy) · [Why .doto?](#why-doto) ·
+[No GUI — by design](#no-gui--by-design) ·
+[Paper is an interface too](#paper-is-an-interface-too) ·
+[Quick start](#quick-start) · [Screenshots](#screenshots) ·
+[The format in production](#the-format-in-production) ·
+[Reference](#reference) · [Status](#status) · [License](#license)
+
+---
+
+**What a .doto file looks like:**
+
 ```text
+# ============ ERRANDS ============
+
 !task p-20261125-001
 title: Renew the library books
+# The art book is due back the same day
 status: next
 meta: domain: personal | owner: lumi
 due: 2026-11-28
@@ -305,15 +336,25 @@ below.
 | `subject` | The source message's subject. |
 | `received` | When the source message was received, `YYYY-MM-DD`. |
 
-This table is a summary. **[SPEC.md](SPEC.md)** is the full v0.2
+This table is a summary. **[SPEC.md](SPEC.md)** is the full v0.3
 specification — file structure, conformance rules for readers and
 writers, and version history.
 
 ## Status
 
-v0.2, stable, in daily production use. Suggestions welcome via
+v0.3, stable, in daily production use. Suggestions welcome via
 issues.
 
 ## License
 
 MIT — see [LICENSE](LICENSE). Use the format anywhere.
+
+---
+
+<p align="center">
+  <img src="assets/doto-logo.png" width="36" alt="Doto logo">
+</p>
+
+<p align="center">
+  <sub>One file, one task per block, one truth per line.</sub>
+</p>
