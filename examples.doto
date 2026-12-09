@@ -23,6 +23,8 @@ subject: Spring talk logistics
 received: 2026-11-24
 log: 2026-11-25 created from email
 
+# ============ PAPER REVIVAL ============
+
 !task p-20261125-004
 title: Submit conference metadata
 status: scheduled
@@ -48,5 +50,6 @@ log: 2026-11-25 created
 !task p-20261125-007
 title: Fix the kitchen tap
 status: done | domain: personal | owner: lumi
+# The drip was the washer, not the valve — replaced both anyway
 project: Household | area: Kitchen
 log: 2026-11-20 created ; 2026-11-23 completed
